@@ -59,5 +59,13 @@ resource "aws_bedrockagent_agent_action_group" "bedrockagent_agent_action_groups
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 

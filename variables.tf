@@ -30,6 +30,9 @@ Optional:
                     - map_block_key (required)
                     - required (optional)
                     - type (required)
+    - timeouts (block):
+        - create (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -67,6 +70,10 @@ EOT
         })))
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
